@@ -48,7 +48,7 @@ just-grill-me/
 
 ### 方式一：透過 `skills` CLI 安裝（推薦）
 
-透過以下指令即可一鍵安裝到 Antigravity、Claude Code、Cursor、Codex、Gemini CLI 等支援 Agent Skills 的工具：
+透過以下指令即可一鍵安裝到 Antigravity、Claude Code、Cursor、Codex、Gemini CLI、Muse 等支援 Agent Skills 的工具：
 
 ```bash
 npx skills add cheletomaleche/just-grill-me
@@ -64,7 +64,8 @@ npx skills add cheletomaleche/just-grill-me
 | **Antigravity（全域）** | `~/.gemini/config/skills/grill-me/` |
 | **Claude Code（專案層級）** | `<repo>/.claude/skills/grill-me/` |
 | **Claude Code（全域）** | `~/.claude/skills/grill-me/` |
-| **Cursor / Codex / 跨 Agent 共用** | `<repo>/.agents/skills/grill-me/` |
+| **Muse（全域）** | `~/.config/muse/skills/grill-me/` |
+| **Cursor / Codex / Muse / 跨 Agent（專案層級）** | `<repo>/.agents/skills/grill-me/` |
 
 ## 使用方式
 

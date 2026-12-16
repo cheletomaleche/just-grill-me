@@ -48,7 +48,7 @@ just-grill-me/
 
 ### Option 1: Install via `skills` CLI (Recommended)
 
-Install the skill into Antigravity, Claude Code, Cursor, Codex, Gemini CLI, and other compatible agents with:
+Install the skill into Antigravity, Claude Code, Cursor, Codex, Gemini CLI, Muse, and other compatible agents with:
 
 ```bash
 npx skills add cheletomaleche/just-grill-me
@@ -64,7 +64,8 @@ Copy `skills/grill-me/` into your agent's skills directory:
 | **Antigravity (Global)** | `~/.gemini/config/skills/grill-me/` |
 | **Claude Code (Project)** | `<repo>/.claude/skills/grill-me/` |
 | **Claude Code (Global)** | `~/.claude/skills/grill-me/` |
-| **Cursor / Codex / Cross-agent** | `<repo>/.agents/skills/grill-me/` |
+| **Muse (Global)** | `~/.config/muse/skills/grill-me/` |
+| **Cursor / Codex / Muse / Cross-agent (Project)** | `<repo>/.agents/skills/grill-me/` |
 
 ## Usage
 

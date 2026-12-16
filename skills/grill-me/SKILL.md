@@ -9,7 +9,7 @@ description: >-
 license: MIT
 compatibility: >-
   Compatible with Agent Skills-compliant coding agents including Antigravity,
-  Claude Code, Cursor, Codex, and Gemini CLI.
+  Claude Code, Cursor, Codex, Gemini CLI, and Muse.
 metadata:
   version: "1.3.0"
   category: planning
