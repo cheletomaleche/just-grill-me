@@ -1,34 +1,34 @@
-# Design Consensus Summary Template
+# Plain Decision Summary Template
 
-Use this structure when wrapping up a `grill-me` interview. Keep each section crisp and omit sections that do not apply.
+Use this format to wrap up a `grill-me` conversation. Keep every line short, concrete, and easy to scan. Drop any section that doesn't apply.
 
 ```markdown
-## Design Consensus Summary: <Topic / Feature Name>
+## Summary: <Topic / Feature Name>
 
-### Goal
-- <1–2 sentences describing the agreed objective and success criteria.>
+### What We're Building
+- <1–2 plain sentences on the goal and what "done" looks like.>
 
-### Non-Goals (Out of Scope)
-- <Explicitly excluded items to prevent scope creep.>
+### What We're Skipping for Now
+- <Things we agreed are out of scope so we don't overbuild.>
 
-### Key Decisions
-| Area | Decision | Rationale / Trade-off |
+### Decisions We Agreed On
+| Topic | What We Chose | Why |
 | :--- | :--- | :--- |
-| <e.g., Data Model> | <Chosen approach> | <Why this beat the alternatives> |
-| <e.g., Error Handling> | <Chosen approach> | <Why this beat the alternatives> |
+| <e.g., Duplicate clicks> | <Ignore the second click> | <Avoids creating duplicate orders> |
+| <e.g., Failed requests> | <Show a retry button> | <Simple and transparent for users> |
 
-### Interfaces & Constraints
-- <Agreed API/UI/CLI contracts, invariants, performance or security constraints.>
+### Key Rules & Limits
+- <Important behavior, formats, permissions, or constraints we agreed on.>
 
-### Edge Cases & Failure Modes
-- <Scenario> -> <Agreed behavior>
+### Weird Cases & Errors
+- When <scenario happens> -> <agreed behavior>
 
-### Verification Plan
-- <How correctness will be verified (unit/integration tests, checks, acceptance criteria).>
+### How We'll Check It Works
+- <Tests or checks we'll run before calling it done.>
 
-### Explicitly Deferred / Open Follow-ups
-- <Items intentionally postponed, with any trigger condition for revisiting them.>
+### Saved for Later
+- <Open items intentionally postponed, and when to revisit them.>
 
 ---
-Does this match your understanding? Once you confirm, we can move on to planning or implementation.
+Does this match what you have in mind? Once you give the green light, we can move on to planning or coding.
 ```

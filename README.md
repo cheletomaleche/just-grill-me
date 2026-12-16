@@ -1,18 +1,30 @@
-# grill-me
+# just-grill-me (`grill-me`)
 
 **English** | [繁體中文](./README.zh-TW.md)
 
-An open-source [Agent Skill](https://agentskills.io/) that turns your AI coding agent into a rigorous staff-engineer interviewer—stress-testing your plan, spec, or architecture through focused, decision-tree questioning until both sides reach shared consensus before a single line of code is written.
+An open-source [Agent Skill](https://agentskills.io/) that talks through your idea in **plain language** before your AI writes a single line of code—so neither of you has to guess.
 
 ## Why?
 
-Most AI coding mistakes happen before implementation even begins: vague requirements, unexamined edge cases, and silent assumptions. Instead of letting your agent guess and start editing files, **`grill-me`** flips the workflow:
+Most AI coding headaches happen before coding even starts: vague requirements, unstated assumptions, and hidden edge cases.
 
-- **Explores the codebase first** — answers factual questions by reading your repo instead of wasting your time.
-- **Walks the decision tree top-down** — resolves upstream blocking decisions before drilling into details.
-- **Asks 1–3 high-leverage questions per round** — never dumps an overwhelming wall of questions.
-- **Always suggests a recommended default** — includes a concrete recommendation and rationale so you can confirm fast or push back sharply.
-- **Ends with a Design Consensus Summary** — locks in goals, non-goals, key decisions, edge cases, and verification criteria before implementation starts.
+And when an AI *does* ask questions, it often dumps heavy jargon—**if you don't understand a question, you end up picking an option randomly, and the AI builds the wrong thing.**
+
+**`grill-me`** fixes both:
+
+- **Plain language, concrete scenarios** — asks *"What happens if someone clicks Submit twice?"* instead of *"What is your idempotency strategy?"*
+- **Reads your repo first** — checks your files and configs before bothering you with questions it can answer itself.
+- **1–3 short questions at a time** — starts with the big choices first, never dumps a giant questionnaire.
+- **Always suggests a recommended option** — explains the trade-off in real-world terms so you can quickly agree, tweak, or ask for clarification.
+- **Ends with a clean summary** — recaps what you're building, what you're skipping, and how edge cases work before writing code.
+
+## Example
+
+> ❌ **Jargon-heavy AI:** "What is your idempotency and retry policy for webhook ingestion?"
+>
+> ✅ **`grill-me`:** "If the same payment webhook arrives twice by accident, what should happen?
+> 1. **(Recommended) Ignore the duplicate** — prevents double-charging or duplicate records.
+> 2. **Process it again and overwrite** — simpler, but risky if messages arrive out of order."
 
 ## Repository Structure
 
@@ -52,23 +64,16 @@ Copy `skills/grill-me/` into your agent's skills directory:
 
 ## Usage
 
-Trigger the skill whenever you have a rough idea, RFC, migration plan, or feature spec you want pressure-tested:
+Use it whenever you have a rough idea, feature request, or refactor plan you want to think through first:
 
-> "Use the `grill-me` skill on my plan to add multi-tenant webhooks to this service."
+> "Use the `grill-me` skill on my plan to add webhooks to this app."
 
-> "I want to refactor our auth middleware to support API keys alongside JWTs. Grill me on the design before we write any code."
-
-### What to Expect
-
-1. The agent reads relevant files in your codebase to ground itself.
-2. It restates what is already clear and asks 1–3 focused questions on the highest-leverage unresolved branch—each with a **Recommended** option.
-3. You answer (e.g., *"Go with the recommended option, except make retries exponential"*), and the agent follows the next branch until no blocking ambiguities remain.
-4. It produces a structured **Design Consensus Summary** and waits for your sign-off before planning or coding.
+> "I want to let users sign in with API keys in addition to passwords. Grill me on the plan before we write any code."
 
 ## Customization
 
-- Edit [skills/grill-me/SKILL.md](./skills/grill-me/SKILL.md) to tailor the interview dimensions (e.g., adding compliance, mobile offline sync, or cost-budget checks for your team).
-- Edit [skills/grill-me/references/decision-summary.md](./skills/grill-me/references/decision-summary.md) to match your team's RFC, ADR, or ticket format.
+- Edit [skills/grill-me/SKILL.md](./skills/grill-me/SKILL.md) to add checks specific to your team (e.g., mobile offline mode, billing rules, or compliance).
+- Edit [skills/grill-me/references/decision-summary.md](./skills/grill-me/references/decision-summary.md) to match your team's spec or ticket format.
 
 ## License
 
