@@ -11,7 +11,7 @@ compatibility: >-
   Compatible with Agent Skills-compliant coding agents including Antigravity,
   Claude Code, Cursor, Codex, and Gemini CLI.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   category: planning
 ---
 
@@ -39,8 +39,11 @@ Help the user turn a rough idea or plan into clear, agreed decisions—one short
 4. **Ask 1 to 3 short questions per turn.**
    Never drop a huge list of questions at once. Ask just 1 question when the next question depends on the answer; group up to 3 only when they don't affect each other.
 
-5. **Always suggest a recommended choice.**
-   For each question, offer a clear **Recommended** option and a short, plain reason why (plus 1–2 realistic alternatives when there's a genuine trade-off). Make it easy for the user to say *"go with that"*, adjust it, or ask *"what does that mean?"*. If your environment has a multiple-choice prompt tool, use it when the choices are crisp.
+5. **Always suggest a recommended choice—and include an "Explain in plain words" option.**
+   For each question, offer 2–3 clear choices with a **Recommended** option first and a short, plain reason why.
+   - **Always add a final option** to every choice box or numbered list: `"Explain in plain words"` (localized to the user's language, e.g., `"白話解說"` in Traditional Chinese).
+   - **If the user selects `"Explain in plain words"`**, do **not** advance to the next question. First explain *why this decision matters* and *what happens in practice under each choice* using a simple everyday analogy or concrete example—then **re-ask the same question** so the user can pick with confidence instead of guessing.
+   - If your environment has an interactive multiple-choice prompt tool, use it when the choices are crisp (still keeping `"Explain in plain words"` as the last option).
 
 6. **Unpack fuzzy words.**
    When the plan says *"make it fast"*, *"handle errors"*, *"simple login"*, or *"clean UI"*, turn that into a concrete yes/no or A/B behavior so neither side assumes something different.
@@ -67,7 +70,8 @@ Silently check which areas still have open questions (skip anything that doesn't
 ### 3. Go Round by Round
 - Pick the single most important open question (or up to 3 independent ones).
 - Briefly explain *why it matters* in plain words.
-- Present your **Recommended** option first, with clear trade-offs.
+- Present 2–3 choices with your **Recommended** option first, followed by `"Explain in plain words"` (in the user's language) as the last option.
+- If the user picks `"Explain in plain words"`, explain the question and each choice with a concrete, everyday example, then re-ask the same question.
 - Repeat until every major choice is either **decided** or **consciously saved for later**.
 
 ### 4. Confirm the Final Summary

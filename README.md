@@ -15,7 +15,7 @@ And when an AI *does* ask questions, it often dumps heavy jargon—**if you don'
 - **Plain language, concrete scenarios** — asks *"What happens if someone clicks Submit twice?"* instead of *"What is your idempotency strategy?"*
 - **Reads your repo first** — checks your files and configs before bothering you with questions it can answer itself.
 - **1–3 short questions at a time** — starts with the big choices first, never dumps a giant questionnaire.
-- **Always suggests a recommended option** — explains the trade-off in real-world terms so you can quickly agree, tweak, or ask for clarification.
+- **Built-in "Explain in plain words" button** — every multiple-choice prompt includes a final `"Explain in plain words"` option. Pick it anytime you're unsure; the agent breaks it down with a concrete example and re-asks the same question so you never have to guess.
 - **Ends with a clean summary** — recaps what you're building, what you're skipping, and how edge cases work before writing code.
 
 ## Example
@@ -24,7 +24,9 @@ And when an AI *does* ask questions, it often dumps heavy jargon—**if you don'
 >
 > ✅ **`grill-me`:** "If the same payment webhook arrives twice by accident, what should happen?
 > 1. **(Recommended) Ignore the duplicate** — prevents double-charging or duplicate records.
-> 2. **Process it again and overwrite** — simpler, but risky if messages arrive out of order."
+> 2. **Process it again and overwrite** — simpler, but risky if messages arrive out of order.
+> 3. **Reject with an error** — forces the sender to notice and handle duplicates.
+> 4. **Explain in plain words** — walk me through this with a concrete example before I choose."
 
 ## Repository Structure
 
