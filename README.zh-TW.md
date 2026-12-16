@@ -79,6 +79,20 @@ npx skills add cheletomaleche/just-grill-me
 - 修改 [skills/grill-me/SKILL.md](./skills/grill-me/SKILL.md) 可加入你團隊特別在意的檢查項目（例如離線使用、金流規則或權限控管）。
 - 修改 [skills/grill-me/references/decision-summary.md](./skills/grill-me/references/decision-summary.md) 可把最後總結調整成團隊習慣的規格書或工單格式。
 
+## 更新紀錄（Changelog）
+
+### `v1.3.0`
+- **依需求切換語氣（專業 ↔ 白話）**：平時維持專業俐落的提問節奏；點選「白話解說」時立刻切換成生活比喻與具體例子講解，重新出示原本選項，待使用者選完後再自然轉回專業模式繼續下一題。
+
+### `v1.2.0`
+- **內建「白話解說」逃生選項**：所有選項框與編號選擇題最後固定加上「白話解說」（英文為 `Explain in plain words`），讓聽不懂的人不用被迫亂猜，點選後先聽懂再重選同一題。
+
+### `v1.1.0`
+- **全面白話與具體情境化**：改寫過於生硬的術語規則，改用實際影響（使用者體驗、速度、成本、風險）呈現選項差異，並同步精簡結尾的決策總結範本（`decision-summary.md`）。
+
+### `v1.0.0`
+- **初始開源版本**：發布符合 Agent Skills 規範的 `grill-me` Skill（包含 `SKILL.md`、`decision-summary.md`、雙語 README 與 MIT 授權）。
+
 ## 授權條款
 
 採用 MIT 授權 — 詳見 [LICENSE](./LICENSE)。
