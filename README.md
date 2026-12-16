@@ -2,7 +2,7 @@
 
 **English** | [繁體中文](./README.zh-TW.md)
 
-An open-source [Agent Skill](https://agentskills.io/) that talks through your idea in **plain language** before your AI writes a single line of code—so neither of you has to guess.
+An open-source [Agent Skill](https://agentskills.io/) that stress-tests your plan before your AI writes a single line of code—staying crisp and professional by default, with a built-in **"Explain in plain words"** button on every choice so you never have to guess.
 
 ## Why?
 
@@ -12,21 +12,23 @@ And when an AI *does* ask questions, it often dumps heavy jargon—**if you don'
 
 **`grill-me`** fixes both:
 
-- **Plain language, concrete scenarios** — asks *"What happens if someone clicks Submit twice?"* instead of *"What is your idempotency strategy?"*
+- **Crisp & professional by default** — moves fast without over-explaining concepts you already know.
+- **Built-in "Explain in plain words" button** — every choice box ends with `"Explain in plain words"`. Click it whenever a question feels unfamiliar: the agent switches into plain, everyday language with a concrete example, re-shows the original options, and switches right back to professional mode once you pick.
 - **Reads your repo first** — checks your files and configs before bothering you with questions it can answer itself.
 - **1–3 short questions at a time** — starts with the big choices first, never dumps a giant questionnaire.
-- **Built-in "Explain in plain words" button** — every multiple-choice prompt includes a final `"Explain in plain words"` option. Pick it anytime you're unsure; the agent breaks it down with a concrete example and re-asks the same question so you never have to guess.
 - **Ends with a clean summary** — recaps what you're building, what you're skipping, and how edge cases work before writing code.
 
-## Example
+## How "Explain in plain words" Works
 
-> ❌ **Jargon-heavy AI:** "What is your idempotency and retry policy for webhook ingestion?"
+> **AI (professional mode):** "How should we handle duplicate webhook deliveries?"
+> 1. **(Recommended) Idempotent deduplication by event ID** — prevents duplicate charges/records.
+> 2. **Upsert / overwrite on replay** — simpler, but vulnerable to out-of-order delivery.
+> 3. **Reject duplicates with 409** — shifts retry handling to the sender.
+> 4. **Explain in plain words**
 >
-> ✅ **`grill-me`:** "If the same payment webhook arrives twice by accident, what should happen?
-> 1. **(Recommended) Ignore the duplicate** — prevents double-charging or duplicate records.
-> 2. **Process it again and overwrite** — simpler, but risky if messages arrive out of order.
-> 3. **Reject with an error** — forces the sender to notice and handle duplicates.
-> 4. **Explain in plain words** — walk me through this with a concrete example before I choose."
+> **User selects:** `4. Explain in plain words`
+>
+> **AI (switches to plain mode):** "Imagine a customer's payment receipt accidentally gets sent to your store twice. Option 1 ignores the second copy so you don't double-charge. Option 2 overwrites the order each time, which can get messy if an older message arrives late. Option 3 refuses the second copy and tells the payment service 'already got it.' Which one fits best?" *(re-shows the same options — and returns to crisp professional mode once you pick!)*
 
 ## Repository Structure
 
