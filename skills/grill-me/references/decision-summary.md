@@ -1,34 +1,34 @@
 # Plain Decision Summary Template
 
-Use this format to wrap up a `grill-me` conversation. Keep every line short, concrete, and easy to scan. Drop any section that doesn't apply.
+Use this format to wrap up a `grill-me` conversation about any question or decision. Keep every line short, concrete, and easy to scan. Drop any section that doesn't apply.
 
 ```markdown
-## Summary: <Topic / Feature Name>
+## Summary: <Question / Decision>
 
-### What We're Building
-- <1–2 plain sentences on the goal and what "done" looks like.>
+### What We're Deciding
+- <1–2 plain sentences on the question and what a good outcome looks like.>
 
 ### What We're Skipping for Now
-- <Things we agreed are out of scope so we don't overbuild.>
+- <Things we agreed are out of scope or not worth deciding yet.>
 
 ### Decisions We Agreed On
 | Topic | What We Chose | Why |
 | :--- | :--- | :--- |
-| <e.g., Duplicate clicks> | <Ignore the second click> | <Avoids creating duplicate orders> |
-| <e.g., Failed requests> | <Show a retry button> | <Simple and transparent for users> |
+| <e.g., Budget> | <Cap it at X> | <Keeps the downside survivable> |
+| <e.g., Timing> | <Decide by Friday> | <Waiting costs more than it teaches> |
 
 ### Key Rules & Limits
-- <Important behavior, formats, permissions, or constraints we agreed on.>
+- <Important constraints, red lines, or conditions we agreed on.>
 
-### Weird Cases & Errors
-- When <scenario happens> -> <agreed behavior>
+### Worst Cases & What We'd Do
+- If <bad outcome happens> -> <agreed response>
 
-### How We'll Check It Works
-- <Tests or checks we'll run before calling it done.>
+### Next Step
+- <The single next action, who does it, and by when.>
 
 ### Saved for Later
-- <Open items intentionally postponed, and when to revisit them.>
+- <Open items intentionally postponed, and the trigger to revisit them.>
 
 ---
-Does this match what you have in mind? Once you give the green light, we can move on to planning or coding.
+Does this match what you have in mind? Once you give the green light, we can act on it.
 ```

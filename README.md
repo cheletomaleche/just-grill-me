@@ -2,33 +2,34 @@
 
 **English** | [繁體中文](./README.zh-TW.md)
 
-An open-source [Agent Skill](https://agentskills.io/) that stress-tests your plan before your AI writes a single line of code—staying crisp and professional by default, with a built-in **"Explain in plain words"** button on every choice so you never have to guess.
+A universal open-source [Agent Skill](https://agentskills.io/) for **any question and any decision**: crisp, focused Q&A that helps you find the best answer—work, business, money, products, technology, career, family, travel, and more. Not just for engineers, and not just for coding. It stays crisp and professional by default, with a built-in **"Explain in plain words"** button on every choice so you never have to guess.
 
 ## Why?
 
-Most AI coding headaches happen before coding even starts: vague requirements, unstated assumptions, and hidden edge cases.
+Bad decisions rarely come from lack of ability. They come from deciding before things are clear: fuzzy goals, incomplete options, uncounted costs, and both sides quietly assuming different things. That is true for writing code—and equally true for buying a home, changing jobs, pricing a product, choosing a supplier, or planning a trip.
 
-And when an AI *does* ask questions, it often dumps heavy jargon—**if you don't understand a question, you end up picking an option randomly, and the AI builds the wrong thing.**
+And when an AI *does* ask questions, it often dumps heavy jargon—**if you don't understand a question, you end up picking an option randomly, and the decision isn't really yours.**
 
 **`grill-me`** fixes both:
 
+- **Checks facts before asking** — looks up what files, documents, data, or reliable sources can answer, and saves its questions for what only you can decide: your goals, budget, risk tolerance, and values. It never asks you to guess a fact, and never decides your values for you.
 - **Crisp & professional by default** — moves fast without over-explaining concepts you already know.
 - **Built-in "Explain in plain words" button** — every choice box ends with `"Explain in plain words"`. Click it whenever a question feels unfamiliar: the agent switches into plain, everyday language with a concrete example, re-shows the original options, and switches right back to professional mode once you pick.
-- **Reads your repo first** — checks your files and configs before bothering you with questions it can answer itself.
-- **1–3 short questions at a time** — starts with the big choices first, never dumps a giant questionnaire.
-- **Ends with a clean summary** — recaps what you're building, what you're skipping, and how edge cases work before writing code.
+- **1–3 short questions at a time** — starts with the big choices first, never dumps a giant questionnaire. Every question comes with a recommended option and the reason behind it—including what that recommendation optimizes for, so you can push back precisely.
+- **Turns fuzzy words into concrete numbers** — "worth it", "too expensive", "safe", "good for me" are not answers. It asks: how much, what's the worst case, and how hard is it to undo?
+- **Ends with a clean summary** — what you decided, what you're skipping, why, how edge cases work, and the next step. Nothing gets bought, sent, booked, built, or coded until you confirm.
 
 ## How "Explain in plain words" Works
 
-> **AI (professional mode):** "How should we handle duplicate webhook deliveries?"
-> 1. **(Recommended) Idempotent deduplication by event ID** — prevents duplicate charges/records.
-> 2. **Upsert / overwrite on replay** — simpler, but vulnerable to out-of-order delivery.
-> 3. **Reject duplicates with 409** — shifts retry handling to the sender.
+> **AI (professional mode):** "Should we order this inventory all at once, or in two batches?"
+> 1. **(Recommended) Two batches, 60% first** — keeps room to adjust; limited loss if it doesn't sell.
+> 2. **All at once** — lowest unit price, but you carry all the inventory risk.
+> 3. **Wait until before peak season** — preserves cash, but may miss the delivery window.
 > 4. **Explain in plain words**
 >
 > **User selects:** `4. Explain in plain words`
 >
-> **AI (switches to plain mode):** "Imagine a customer's payment receipt accidentally gets sent to your store twice. Option 1 ignores the second copy so you don't double-charge. Option 2 overwrites the order each time, which can get messy if an older message arrives late. Option 3 refuses the second copy and tells the payment service 'already got it.' Which one fits best?" *(re-shows the same options — and returns to crisp professional mode once you pick!)*
+> **AI (switches to plain mode):** "Imagine booking tables for a banquet before you know how many guests are coming. Option 1 reserves 60% of the tables first—you can add more later and lose little if people don't show. Option 2 books everything at the best price, but you pay in full even if nobody comes. Option 3 waits until the guest count is sure, but the good venue may be gone. Which one fits best?" *(re-shows the same options — and returns to crisp professional mode once you pick!)*
 
 ## Repository Structure
 
@@ -54,6 +55,8 @@ Install the skill into Antigravity, Claude Code, Cursor, Codex, Gemini CLI, Muse
 npx skills add cheletomaleche/just-grill-me
 ```
 
+Tip: adding `-y` installs into every detected agent directory; use `-a <agent>` to scope it to one agent.
+
 ### Option 2: Manual Installation
 
 Copy `skills/grill-me/` into your agent's skills directory:
@@ -64,23 +67,30 @@ Copy `skills/grill-me/` into your agent's skills directory:
 | **Antigravity (Global)** | `~/.gemini/config/skills/grill-me/` |
 | **Claude Code (Project)** | `<repo>/.claude/skills/grill-me/` |
 | **Claude Code (Global)** | `~/.claude/skills/grill-me/` |
-| **Muse (Global)** | `~/.config/muse/skills/grill-me/` |
-| **Cursor / Codex / Muse / Cross-agent (Project)** | `<repo>/.agents/skills/grill-me/` |
+| **Muse** | `~/workspace/custom-skills/grill_me/` |
+| **Cursor / Codex / Cross-agent (Project)** | `<repo>/.agents/skills/grill-me/` |
 
 ## Usage
 
-Use it whenever you have a rough idea, feature request, or refactor plan you want to think through first:
+Use it for anything you want to think through before deciding (the agent interviews in your language):
 
-> "Use the `grill-me` skill on my plan to add webhooks to this app."
+> "Use the `grill-me` skill on this: should I change jobs?"
 
-> "I want to let users sign in with API keys in addition to passwords. Grill me on the plan before we write any code."
+> "I want to open a small shop. Grill me on what I haven't thought of yet."
+
+> "Is this car worth buying? Ask me one question at a time with `grill-me`—I'll click 'Explain in plain words' when I need it."
+
+> "I want to add subscriptions to my product. Grill me on pricing and risk before we build anything."
 
 ## Customization
 
-- Edit [skills/grill-me/SKILL.md](./skills/grill-me/SKILL.md) to add checks specific to your team (e.g., mobile offline mode, billing rules, or compliance).
-- Edit [skills/grill-me/references/decision-summary.md](./skills/grill-me/references/decision-summary.md) to match your team's spec or ticket format.
+- Edit [skills/grill-me/SKILL.md](./skills/grill-me/SKILL.md) to add checks you care about (e.g., budget caps, family input, regulations, health limits).
+- Edit [skills/grill-me/references/decision-summary.md](./skills/grill-me/references/decision-summary.md) to match your preferred summary format.
 
 ## Changelog
+
+### `v2.0.0`
+- **Universal by design**: No longer aimed only at engineers or coding. Any question or decision—work, business, money, products, technology, career, family, travel—uses the same method to find the best answer: check facts first, ask only what the user must decide, turn fuzzy words into concrete numbers, weigh reversibility and regret, and confirm a plain-language summary before acting. Examples and the summary template are now domain-neutral.
 
 ### `v1.3.0`
 - **On-demand tone switching**: Stays crisp and professional by default; switches to plain everyday language with concrete examples only when `"Explain in plain words"` is selected, re-shows the original options, and switches back to professional tone once answered.
