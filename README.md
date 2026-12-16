@@ -4,8 +4,6 @@
 
 An open-source [Agent Skill](https://agentskills.io/) that stress-tests your plan before your AI writes a single line of code—staying crisp and professional by default, with a built-in **"Explain in plain words"** button on every choice so you never have to guess.
 
-> **中文解說**：這是一個開源的 Agent Skill，讓 AI 在動手寫程式之前，先用精準的一問一答幫你把計畫、需求與例外狀況確認清楚。平時維持專業俐落不囉嗦，**但每次出題的選項框最後一定都會多一個「白話解說」**——只要有一題聽不懂就點它，AI 會切換成生活化的白話例子講解完、再重新出示原本選項，等你選完再自然切回專業模式繼續下一題。（完整中文文件請見 [README.zh-TW.md](./README.zh-TW.md)）
-
 ## Why?
 
 Most AI coding headaches happen before coding even starts: vague requirements, unstated assumptions, and hidden edge cases.
@@ -81,23 +79,19 @@ Use it whenever you have a rough idea, feature request, or refactor plan you wan
 - Edit [skills/grill-me/SKILL.md](./skills/grill-me/SKILL.md) to add checks specific to your team (e.g., mobile offline mode, billing rules, or compliance).
 - Edit [skills/grill-me/references/decision-summary.md](./skills/grill-me/references/decision-summary.md) to match your team's spec or ticket format.
 
-## Changelog / 更新紀錄
+## Changelog
 
 ### `v1.3.0`
-- **On-demand tone switching**：預設維持專業俐落的提問節奏；點選 `Explain in plain words`（白話解說）時切換成生活比喻與白話舉例，重出原選項讓使用者選完後，再自然切回專業模式繼續下一題。
-- Stays crisp and professional by default; switches to plain language only when `"Explain in plain words"` is selected, re-shows the original options, and switches back to professional tone once answered.
+- **On-demand tone switching**: Stays crisp and professional by default; switches to plain everyday language with concrete examples only when `"Explain in plain words"` is selected, re-shows the original options, and switches back to professional tone once answered.
 
 ### `v1.2.0`
-- **每個選項框內建「白話解說」選項**：所有選擇題（互動選項框或編號列表）最後固定加上 `Explain in plain words`／`白話解說`，避免聽不懂時被迫亂選。
-- Added a built-in `"Explain in plain words"` escape-hatch option as the final choice in every multiple-choice prompt.
+- **Built-in `"Explain in plain words"` escape hatch**: Added `"Explain in plain words"` (localized to the user's language) as the final option on every multiple-choice prompt so users never have to guess when a question is unclear.
 
 ### `v1.1.0`
-- **全面白話與具體情境化**：移除生硬術語，強調以實際影響（體驗、速度、成本、風險）說明選項差異，並精簡結尾的決策摘要範本（`decision-summary.md`）。
-- Rewrote the skill and closing summary template to focus on concrete real-world impact instead of abstract jargon.
+- **Concrete, jargon-free guidance**: Rewrote the skill and closing summary template (`decision-summary.md`) to focus on real-world impact (UX, speed, cost, risk) instead of abstract jargon.
 
 ### `v1.0.0`
-- **初始開源版本**：建立符合 Agent Skills 規範的 `grill-me` Skill（`SKILL.md`、`decision-summary.md`、中英文 README 與 MIT 授權）。
-- Initial open-source release.
+- **Initial open-source release**: Published the Agent Skills-compatible `grill-me` skill (`SKILL.md`, `decision-summary.md`, English & Traditional Chinese READMEs, and MIT license).
 
 ## License
 
